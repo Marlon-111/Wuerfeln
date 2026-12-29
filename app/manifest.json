@@ -1,0 +1,28 @@
+{
+  "name": "Würfeln",
+  "short_name": "Würfeln",
+  "description": "Lokales Würfel-Bluff-Spiel für 2–4 Personen auf dem iPad.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#26160c",
+  "theme_color": "#26160c",
+  "icons": [
+    {
+      "src": "icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

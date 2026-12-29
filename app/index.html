@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Würfeln">
+  <meta name="theme-color" content="#26160c">
+  <title>Würfeln</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ### STARTBILDSCHIRM (Spielerzahl & Namen) ### -->
+  <main id="setup-screen" class="screen setup-screen">
+    <section class="tavern-card setup-card">
+      <div class="setup-header">
+        <div class="emblem-die" aria-hidden="true">★</div>
+        <h1>Würfeln</h1>
+      </div>
+
+      <div class="setup-section">
+        <span class="field-label">Anzahl Spieler</span>
+        <div class="player-count-picker" role="group" aria-label="Anzahl Spieler">
+          <button type="button" class="count-btn" data-count="2">2 Spieler</button>
+          <button type="button" class="count-btn" data-count="3">3 Spieler</button>
+          <button type="button" class="count-btn is-selected" data-count="4">4 Spieler</button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <span class="field-label">Spielernamen &amp; Sitzplätze am iPad</span>
+        <div id="player-inputs" class="player-inputs"></div>
+      </div>
+
+      <div class="setup-actions">
+        <button type="button" id="btn-start-game" class="btn-primary">Spiel starten</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ### TISCH-ANSICHT (Spielfeld + Spieler-Stationen rundherum) ### -->
+  <div id="game-screen" class="screen game-screen hidden">
+    <!-- Kleine Menü-Knöpfe in der Ecke -->
+    <div class="corner-controls">
+      <button type="button" id="btn-menu" class="mini-wood-btn" title="Zurück zum Startmenü">Menü</button>
+    </div>
+
+    <!-- Die 4 möglichen Spieler-Stationen an den Bildschirmrändern -->
+    <aside id="seat-top" class="seat-rail seat-top" aria-label="Spieler oben"></aside>
+    <aside id="seat-bottom" class="seat-rail seat-bottom" aria-label="Spieler unten"></aside>
+    <aside id="seat-left" class="seat-rail seat-left" aria-label="Spieler links"></aside>
+    <aside id="seat-right" class="seat-rail seat-right" aria-label="Spieler rechts"></aside>
+
+    <!-- Zentrales Holz-/Filz-Spielfeld mit dem 30-Felder-U -->
+    <section class="table-center" aria-label="U-Spielfeld">
+      <div class="felt-board">
+        <div id="u-board" class="u-board">
+          <!-- Die 30 U-Felder werden von ui.js erzeugt -->
+          <!-- Das Innenfeld des U enthält den Status, die Unterauswahl und die Auflösung -->
+          <div id="board-hub" class="board-hub"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ### SKRIPTE (funktioniert direkt per file:// UND per Webserver/PWA) ### -->
+  <script src="js/engine.js"></script>
+  <script src="js/controller.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    // Service Worker nur registrieren, wenn über http/https geladen (für Offline-iPad-PWA)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

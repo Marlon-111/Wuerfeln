@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5c351e"/>
+      <stop offset="100%" stop-color="#28150a"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#e5d5b7"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd966"/>
+      <stop offset="100%" stop-color="#c9841c"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#wood)"/>
+  <rect x="14" y="14" width="228" height="228" rx="44" fill="none" stroke="#c8923e" stroke-width="5" opacity="0.65"/>
+  <rect x="48" y="48" width="160" height="160" rx="30" fill="url(#ivory)" stroke="#b89c72" stroke-width="5"/>
+  <polygon
+    points="128,74 143,108 180,111 151,135 160,172 128,152 96,172 105,135 76,111 113,108"
+    fill="url(#gold)"
+    stroke="#8a540e"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+</svg>
