@@ -32,11 +32,17 @@
   --success: #3cb371;
   --success-bg: rgba(34, 118, 70, 0.35);
 
+  /* Sicherer Abstand für iPad-Statusleiste oben & Home-Balken unten */
+  --inset-top: calc(max(env(safe-area-inset-top, 0px), 24px) + 6px);
+  --inset-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+  --inset-left: env(safe-area-inset-left, 0px);
+  --inset-right: env(safe-area-inset-right, 0px);
+
   /* Layout-Ränder für die 4 Spieler-Stationen */
-  --rail-top: clamp(92px, 13.5dvh, 118px);
-  --rail-bottom: clamp(92px, 13.5dvh, 118px);
-  --rail-left: clamp(96px, 11.5dvw, 126px);
-  --rail-right: clamp(96px, 11.5dvw, 126px);
+  --rail-top: clamp(86px, 12.6dvh, 108px);
+  --rail-bottom: clamp(86px, 12.6dvh, 108px);
+  --rail-left: clamp(92px, 11dvw, 120px);
+  --rail-right: clamp(92px, 11dvw, 120px);
 }
 
 *,
@@ -314,8 +320,8 @@ input {
 
 .corner-controls {
   position: fixed;
-  top: max(8px, env(safe-area-inset-top));
-  left: max(8px, env(safe-area-inset-left));
+  top: calc(var(--inset-top) + 6px);
+  left: calc(var(--inset-left) + 8px);
   z-index: 40;
 }
 
@@ -339,11 +345,11 @@ input {
 /* Zentraler Tischbereich zwischen den Spieler-Stationen */
 .table-center {
   position: fixed;
-  top: var(--rail-top);
-  bottom: var(--rail-bottom);
-  left: var(--rail-left);
-  right: var(--rail-right);
-  padding: 6px;
+  top: calc(var(--inset-top) + var(--rail-top));
+  bottom: calc(var(--inset-bottom) + var(--rail-bottom));
+  left: calc(var(--inset-left) + var(--rail-left));
+  right: calc(var(--inset-right) + var(--rail-right));
+  padding: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -745,30 +751,30 @@ input {
 }
 
 .seat-top {
-  top: 0;
-  left: var(--rail-left);
-  right: var(--rail-right);
+  top: var(--inset-top);
+  left: calc(var(--inset-left) + var(--rail-left));
+  right: calc(var(--inset-right) + var(--rail-right));
   height: var(--rail-top);
 }
 
 .seat-bottom {
-  bottom: 0;
-  left: var(--rail-left);
-  right: var(--rail-right);
+  bottom: var(--inset-bottom);
+  left: calc(var(--inset-left) + var(--rail-left));
+  right: calc(var(--inset-right) + var(--rail-right));
   height: var(--rail-bottom);
 }
 
 .seat-left {
-  left: 0;
-  top: var(--rail-top);
-  bottom: var(--rail-bottom);
+  left: var(--inset-left);
+  top: calc(var(--inset-top) + var(--rail-top));
+  bottom: calc(var(--inset-bottom) + var(--rail-bottom));
   width: var(--rail-left);
 }
 
 .seat-right {
-  right: 0;
-  top: var(--rail-top);
-  bottom: var(--rail-bottom);
+  right: var(--inset-right);
+  top: calc(var(--inset-top) + var(--rail-top));
+  bottom: calc(var(--inset-bottom) + var(--rail-bottom));
   width: var(--rail-right);
 }
 

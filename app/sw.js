@@ -2,7 +2,7 @@
  * Service Worker für Offline-Betrieb auf dem iPad (PWA).
  */
 
-const CACHE_NAME = "wuerfeln-v3";
+const CACHE_NAME = "wuerfeln-v4";
 const ASSETS = [
   "./",
   "./index.html",
